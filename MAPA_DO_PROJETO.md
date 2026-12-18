@@ -30,7 +30,7 @@ Atualizado em: 2026-12-18
 |---|---|---|---|
 | `namora` | Subarea do projeto; usar conforme conteudo interno e manter finalidade registrada. | cartao | Manter coeso; mover conteudo fora de contexto para a pasta correta. |
 | `Niver_papai` | Homenagem de 72 anos a José Randolfo, de Israel. | Site estático, fontes locais, jingle e áudio real opcional. | Publicação GitHub Pages em `/outros/Niver_papai/`; preservar a carta escolhida. |
-| `Niver_mamae` | Carta de Israel para os 66 anos de Patrícia. | Cartão interativo com ilustração, carta e abraço. | Publicação GitHub Pages em `/outros/Niver_mamae/`. |
+| `Niver_mamae` | Carta de Israel para os 66 anos de Patrícia. | Envelope com música, carta, bilhetes de família, bolo de 66 anos e abraço interativo. | Publicação GitHub Pages em `/outros/Niver_mamae/`. |
 
 ## Entradas e saidas
 

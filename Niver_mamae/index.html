@@ -2,86 +2,163 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#401d2d">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feliz Aniversário, Mãe! ❤️ — 66 Anos</title>
+  <meta name="description" content="Uma carta interativa feita com todo amor para comemorar os seus 66 anos, mãe. ❤️">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Um abraço de longe e uma carta de Israel para o aniversário da mãe, Patrícia.">
+  <meta name="theme-color" content="#FDF8F2">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Feliz aniversário, mãe!">
-  <meta property="og:description" content="Patrícia, hoje meu abraço vai por carta. Com amor, Israel.">
-  <meta property="og:image" content="https://israelflemos.github.io/outros/Niver_mamae/arte/previa.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Flores, um cafezinho e uma carta de aniversário para Patrícia.">
+  <meta property="og:title" content="Feliz Aniversário, Mãe! ❤️ — 66 Anos">
+  <meta property="og:description" content="Toque para abrir a sua carta especial de aniversário. Feita com todo amor por Israel.">
+  <meta property="og:image" content="https://israelflemos.github.io/outros/Niver_mamae/arte/envelope-66.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Uma carta de Israel para Patrícia, fechada com um selo de 66 anos.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="arte/coracao.png" type="image/png">
-  <link rel="stylesheet" href="cartao.css">
-  <script src="cartao.js" defer></script>
-  <title>Feliz aniversário, mãe! | De Israel para Patrícia</title>
+  <link rel="icon" type="image/png" href="arte/coracao.png">
+  <link rel="stylesheet" href="cartao.css?v=2">
+  <script defer src="cartao.js?v=2"></script>
+  <script defer src="recursos/confetti-1.9.3.js"></script>
+  <script defer src="recursos/tone-14.8.49.js"></script>
+  <noscript><style>.requer-js,.interacao { display:none!important }</style></noscript>
 </head>
 <body>
-  <header class="cabecalho">
-    <div class="remetente"><span class="envelope pequeno" aria-hidden="true"></span>De Israel, para Patrícia</div>
-    <time datetime="2026-12-18">18 de dezembro de 2026</time>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <section id="envelopeScreen" aria-labelledby="tituloEnvelope">
+    <div class="capa-miolo">
+      <svg class="ramo" width="78" height="34" viewBox="0 0 78 34" fill="none" aria-hidden="true">
+        <path d="M39 28C39 28 31 15 16 14C23 22 30 27 39 28Z M39 28C39 28 47 15 62 14C55 22 48 27 39 28Z" fill="#6E826D" fill-opacity=".35" stroke="#6E826D" stroke-width="1.2"/>
+        <path d="M39 28V7" stroke="#C69553" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="39" cy="6" r="3" fill="#C69553"/><g fill="#9D4B52" opacity=".6"><circle cx="28" cy="11" r="2"/><circle cx="50" cy="11" r="2"/></g>
+      </svg>
+      <p class="rotulo">Uma carta especial para você</p>
+      <h1 id="tituloEnvelope" tabindex="-1">Para a minha Mãe ❤️</h1>
+
+      <a id="envelopeBox" class="envelope" href="#carta" aria-label="Abrir carta de aniversário">
+        <span class="papel-envelope" aria-hidden="true">
+          <svg class="dobras" viewBox="0 0 360 248" preserveAspectRatio="none">
+            <polygon points="0,248 180,124 360,248" fill="#EFE0CE" opacity=".65"/>
+            <polygon points="0,0 135,124 0,248" fill="#F6EBDD" opacity=".7"/>
+            <polygon points="360,0 225,124 360,248" fill="#F6EBDD" opacity=".7"/>
+            <path d="M0 248 180 124 360 248" fill="none" stroke="#D9BFA3"/>
+          </svg>
+        </span>
+        <svg class="aba" viewBox="0 0 360 144" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 360,0 180,140" fill="#FFFBF5" stroke="#DEC5A8" stroke-width="1.2"/>
+        </svg>
+        <span class="lacre" aria-hidden="true"><b>66</b><small>anos</small></span>
+        <span class="dedicado">Com todo amor, Israel</span>
+      </a>
+
+      <a id="openEnvelopeBtn" class="botao rosa abrir" href="#carta">
+        <svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#mail-open"/></svg>Toque para abrir a carta
+      </a>
+      <p class="som-aviso requer-js"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#volume-2"/></svg>Aumente o som para ouvir uma melodia suave</p>
+    </div>
+  </section>
+
+  <header id="topBar" class="controles" aria-label="Controles de leitura" hidden>
+    <button id="fontSizeBtn" type="button" class="controle" aria-pressed="false" aria-label="Aumentar o tamanho da letra">
+      <svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#type"/></svg><span id="fontSizeLabel">Letra Maior</span>
+    </button>
+    <button id="musicToggleBtn" type="button" class="controle" aria-pressed="false" aria-label="Tocar a música">
+      <svg class="icone" aria-hidden="true"><use id="musicIcon" href="recursos/icones.svg#volume-x"/></svg><span id="musicLabel">Música: Pausada</span>
+    </button>
   </header>
 
-  <main>
-    <section class="painel capa" id="capa" aria-labelledby="titulo-capa">
-      <div class="lembranca">
-        <div class="envelope-papel" aria-hidden="true"></div>
-        <figure class="retrato">
-          <img src="arte/flores-e-cafe.webp" alt="Um buquê de rosas e uma xícara de café, pintados em aquarela." width="800" height="1000" fetchpriority="high">
-          <figcaption>Um café sem pressa<span aria-hidden="true">♡</span></figcaption>
-        </figure>
+  <main id="cardContent">
+    <header class="festa revelar">
+      <div class="distintivo"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#sparkles"/></svg>Celebrando 66 anos de vida e amor</div>
+      <h1 id="carta" tabindex="-1">Feliz Aniversário, <em>Mãe!</em></h1>
+      <p class="escrita recado">Hoje o dia é todinho seu ❤️</p>
+      <div class="divisor" aria-hidden="true"><span></span>♥<span></span></div>
+    </header>
+
+    <article class="papel carta revelar" aria-labelledby="carta">
+      <div class="cantos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="letter-text">
+        <p class="inicio">Mãe, feliz aniversário! Hoje você faz 66 anos, e eu tenho um orgulho danado de ser seu filho. ❤️</p>
+        <p>Você é uma guerreira, mãe. Eu vejo o tanto que você faz por mim, pelo papai e pela Iolanda. E é bonito ver o Joaquim e a Bárbara recebendo da avó aquele mesmo carinho que eu e a Iolanda conhecemos a vida inteira. Você percebe quando alguém precisa de você, às vezes antes mesmo de a gente pedir.</p>
+        <p>Eu sei o quanto essa situação da loja tem doído em você. Às vezes a gente pensa diferente e, quando eu tô preocupado, nem sempre consigo falar com o carinho que eu sinto. Mesmo quando a gente discorda, mãe, você continua sendo uma das pessoas que eu mais amo e admiro nessa vida. Você já fez tanto por mim.</p>
+        <blockquote>“Se estiver carregando alguma coisa só pra me poupar, deixa essa parte comigo. Eu também quero cuidar de você.”</blockquote>
+        <p>Hoje meu abraço vai de longe, mãe. Daqueles bem apertados, que a gente demora a soltar. Que seus 66 anos te tragam saúde, paz no coração e muitos dias pra gente tomar um café sem pressa e rir de qualquer bobagem.</p>
+        <div class="assinatura"><p>Te amo demais. Feliz aniversário, mãe! ❤️</p><div><small>Com todo o meu amor,</small><span class="escrita">Israel</span></div></div>
       </div>
-      <div class="dedicatoria">
-        <div class="linha-selo">
-          <div class="selo" aria-label="66 anos"><span aria-hidden="true">66</span><small aria-hidden="true">anos</small></div>
-          <div class="marcas-postais" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-        <h1 id="titulo-capa" tabindex="-1">Feliz aniversário,<br><em>mãe.</em></h1>
-        <p class="chamada">Hoje meu abraço vai de longe.<br>Daqueles que a gente demora a soltar.</p>
-        <a class="botao principal" href="#carta"><span class="envelope" aria-hidden="true"></span>Abrir a carta</a>
+    </article>
+
+    <section class="familia revelar interacao" aria-labelledby="tituloFamilia">
+      <header class="titulo-centro"><h2 id="tituloFamilia">O carinho que você espalha</h2>
+        <p>Toque em cada cartão para ler uma lembrança especial</p></header>
+      <div class="familia-grade">
+        <button type="button" data-family="papai" aria-controls="familyMessageBox" aria-pressed="false">
+          <span class="sinal rosa-claro"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#heart-handshake"/></svg></span>
+          <strong>Papai</strong><small>Companheirismo de vida</small>
+        </button>
+        <button type="button" data-family="iolanda" aria-controls="familyMessageBox" aria-pressed="false">
+          <span class="sinal dourado"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#flower-2"/></svg></span>
+          <strong>Iolanda</strong><small>Cuidado que nunca falha</small>
+        </button>
+        <button type="button" data-family="netos" aria-controls="familyMessageBox" aria-pressed="false">
+          <span class="sinal verde"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#sun"/></svg></span>
+          <strong>Joaquim &amp; Bárbara</strong><small>O amor de avó</small>
+        </button>
+        <button type="button" data-family="cafe" aria-controls="familyMessageBox" aria-pressed="false">
+          <span class="sinal cafe"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#coffee"/></svg></span>
+          <strong>Nosso Café</strong><small>Sem pressa e com risadas</small>
+        </button>
+      </div>
+      <div id="familyMessageBox" class="familia-bilhete" role="status" aria-live="polite" aria-atomic="true">
+        <span id="familyEmoji" aria-hidden="true">💛</span><div><h3 id="familyTitle">O coração que cuida de todos</h3>
+        <p id="familyDesc">Toque em qualquer um dos cartões acima para abrir uma mensagem carinhosa sobre tudo o que você representa para a nossa família.</p></div>
       </div>
     </section>
 
-    <section class="painel leitura" id="carta" aria-labelledby="titulo-carta">
-      <div class="acoes-leitura"><a class="link-claro" href="#capa">Voltar à capa</a></div>
-      <article class="folha">
-        <header class="topo-folha">
-          <h2 id="titulo-carta" tabindex="-1">Mãe,</h2>
-          <span class="rubrica" aria-hidden="true">P.</span>
-        </header>
-        <div class="texto-carta">
-          <p>Feliz aniversário! Hoje você faz 66 anos. Tenho um orgulho danado de ser seu filho.</p>
-          <p>Você é uma guerreira, mãe. Eu vejo o tanto que você faz por mim, pelo papai e pela Iolanda. Quando vejo o Joaquim e a Bárbara com você, reconheço aquele carinho que eu e a Iolanda recebemos a vida inteira. Você percebe quando a gente precisa de você, às vezes antes mesmo de a gente pedir.</p>
-          <p>Eu sei o quanto essa situação da loja tem doído em você. Às vezes a gente pensa diferente e, quando eu tô preocupado, nem sempre consigo falar com o carinho que eu sinto. Até nos dias em que a gente discorda, você continua sendo uma das pessoas que eu mais amo e admiro nessa vida.</p>
-          <p>Você já fez tanto por mim. Se estiver carregando alguma coisa só pra me poupar, deixa essa parte comigo, mãe. Eu também quero cuidar de você.</p>
-          <p>Hoje meu abraço vai de longe. Daqueles bem apertados, que a gente demora a soltar. Te desejo saúde, paz no coração e muitos dias pra gente tomar um café sem pressa e rir de qualquer bobagem.</p>
-          <p>Te amo demais. Feliz aniversário, mãe! <span class="coracao-texto" aria-label="coração">♥</span></p>
-        </div>
-        <p class="assinatura"><span>Um beijo do seu filho,</span><b>Israel</b></p>
-        <div class="fim-folha">
-          <a class="botao principal" href="#abraco"><span class="icone-coracao" aria-hidden="true">♡</span>Receber meu abraço</a>
-        </div>
-      </article>
+    <section class="papel bolo revelar interacao" aria-labelledby="tituloBolo">
+      <p class="rotulo">Hora do Parabéns</p>
+      <h2 id="tituloBolo">Faça um pedido, mãe! ✨</h2>
+      <p id="cakeSubtitle" class="auxiliar">Feche os olhos, pense em algo bem bonito e toque nas velinhas ou no botão para assoprar.</p>
+      <button id="cakeInteractive" type="button" class="ilustracao-bolo" aria-label="Assoprar velas do bolo de 66 anos">
+        <svg viewBox="0 0 280 230" aria-hidden="true" focusable="false">
+          <ellipse cx="140" cy="206" rx="118" ry="16" fill="#E8D8C4"/>
+          <ellipse cx="140" cy="202" rx="108" ry="12" fill="#FFFDF9" stroke="#D7BFA0" stroke-width="1.5"/>
+          <rect x="48" y="128" width="184" height="72" rx="18" fill="#F4DFC8" stroke="#D9B996" stroke-width="1.5"/>
+          <rect x="48" y="160" width="184" height="10" fill="#E8B8AC" opacity=".75"/>
+          <path d="M48 136 C48 122 60 116 74 116 L206 116 C220 116 232 122 232 136 L232 146 C222 154 214 140 204 148 C194 156 184 140 172 150 C160 160 150 142 140 150 C130 158 118 140 106 150 C94 160 84 140 72 148 C62 155 54 145 48 146 Z" fill="#FFF8F0" stroke="#E5CEB3" stroke-width="1.4"/>
+          <g fill="#9D4B52"><circle cx="72" cy="126" r="5"/><circle cx="140" cy="126" r="5"/><circle cx="208" cy="126" r="5"/></g>
+          <g fill="#C69553"><circle cx="106" cy="124" r="4.5"/><circle cx="174" cy="124" r="4.5"/></g>
+          <g transform="translate(96 56)">
+            <g class="fumaca"><circle cx="18" cy="4" r="6" fill="#B8AAA4"/><circle cx="22" cy="-6" r="4" fill="#CFC4BF"/></g>
+            <path d="M18 16v10" stroke="#4A3C38" stroke-width="2" stroke-linecap="round"/>
+            <g class="chama"><path d="M18 -6C25 4 27 12 18 17C9 12 11 4 18 -6Z" fill="#F59E0B"/><path d="M18 2C22 8 22 13 18 16C14 13 14 8 18 2Z" fill="#FEF08A"/></g>
+            <text class="numero-vela" x="18" y="66" text-anchor="middle" fill="#9D4B52">6</text>
+          </g>
+          <g transform="translate(148 56)">
+            <g class="fumaca"><circle cx="18" cy="4" r="6" fill="#B8AAA4"/><circle cx="14" cy="-6" r="4" fill="#CFC4BF"/></g>
+            <path d="M18 16v10" stroke="#4A3C38" stroke-width="2" stroke-linecap="round"/>
+            <g class="chama"><path d="M18 -6C25 4 27 12 18 17C9 12 11 4 18 -6Z" fill="#F59E0B"/><path d="M18 2C22 8 22 13 18 16C14 13 14 8 18 2Z" fill="#FEF08A"/></g>
+            <text class="numero-vela" x="18" y="66" text-anchor="middle" fill="#C69553">6</text>
+          </g>
+        </svg>
+      </button>
+      <p id="wishGrantedMsg" role="status" class="pedido" hidden>“Que todos os seus pedidos se realizem, mãe! Muita saúde, paz no coração e dias bem leves pela frente!” ❤️</p>
+      <button id="blowCandlesBtn" type="button" class="botao ouro"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#wind"/></svg><span id="blowBtnText">Assoprar as velinhas</span></button>
     </section>
 
-    <section class="painel fecho" id="abraco" aria-labelledby="titulo-abraco">
-      <div class="bilhete">
-        <div class="bordado" aria-hidden="true"><span>♥</span></div>
-        <h2 id="titulo-abraco" tabindex="-1">Um abraço<br><em>bem apertado.</em></h2>
-        <p>Pode demorar pra soltar, viu, mãe?</p>
-        <div class="assinatura final"><span>Te amo demais.</span><b>Israel</b></div>
-        <div class="acoes-abraco">
-          <button type="button" class="botao principal so-com-js" id="repetir"><span class="icone-coracao" aria-hidden="true">♡</span>Mais um abraço</button>
-          <a class="link-simples" href="#carta">Reler a carta</a>
-        </div>
-        <span class="sr" id="anuncio" role="status"></span>
-        <div id="petalas" aria-hidden="true"></div>
-      </div>
+    <section id="abraco" class="abraco revelar interacao" aria-labelledby="tituloAbraco">
+      <p class="rotulo">Mesmo de longe, estou pertinho</p>
+      <h2 id="tituloAbraco" tabindex="-1">Receba o meu abraço apertado</h2>
+      <p id="hugQuote" class="auxiliar" aria-live="polite">Daqueles bem apertados, que a gente demora a soltar. Toque no coração quantas vezes quiser!</p>
+      <div class="abraçar"><button id="hugBtn" type="button" class="botao clara"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#heart"/></svg>Sentir meu Abraço</button></div>
+      <p id="hugCounterWrap" hidden></p>
     </section>
+
+    <footer class="rodape revelar">
+      <p class="escrita">Feliz 66 anos, Mãe!</p>
+      <p class="credito">Feito com todo carinho por Israel</p>
+      <button id="replayEnvelopeBtn" type="button" class="controle requer-js"><svg class="icone" aria-hidden="true"><use href="recursos/icones.svg#rotate-ccw"/></svg>Guardar no envelope e abrir de novo</button>
+    </footer>
   </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

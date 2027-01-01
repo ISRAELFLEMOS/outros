@@ -28,7 +28,7 @@ Atualizado em: 2026-12-18
 
 | Pasta | Funcao | Conteudo encontrado | Uso correto |
 |---|---|---|---|
-| `namora` | Subarea do projeto; usar conforme conteudo interno e manter finalidade registrada. | cartao | Manter coeso; mover conteudo fora de contexto para a pasta correta. |
+| `namora` | Subarea do projeto; usar conforme conteudo interno e manter finalidade registrada. | `cartao/` inclui o cartão de Ano Novo de 2027 para Layza, com música original no navegador. | Publicação GitHub Pages em `/outros/namora/cartao/ano-novo-2027-layza/`; manter os cartões coesos. |
 | `Niver_papai` | Homenagem de 72 anos a José Randolfo, de Israel. | Site estático, fontes locais, jingle e áudio real opcional. | Publicação GitHub Pages em `/outros/Niver_papai/`; preservar a carta escolhida. |
 | `Niver_mamae` | Carta de Israel para os 66 anos de Patrícia. | Envelope com música, carta, bilhetes de família, bolo de 66 anos e abraço interativo. | Publicação GitHub Pages em `/outros/Niver_mamae/`. |
 
